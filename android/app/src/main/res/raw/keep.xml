@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Empêche la compilation de supprimer les sons et l'icône des notifications
+     (ils ne sont appelés que par leur nom). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/tempopo_etape,@raw/tempopo_fin,@drawable/ic_stat_tempopo" />

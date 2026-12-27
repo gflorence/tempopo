@@ -7,7 +7,8 @@ import 'data/recipe_repository.dart';
 import 'data/settings_store.dart';
 import 'engine/timer_engine.dart';
 import 'screens/home_shell.dart';
-import 'services/alarm_scheduler.dart';
+import 'services/notification_alarm_scheduler.dart';
+import 'services/tempopo_notifications.dart';
 import 'theme/tempopo_theme.dart';
 
 Future<void> main() async {
@@ -16,16 +17,23 @@ Future<void> main() async {
   final languageCode =
       WidgetsBinding.instance.platformDispatcher.locale.languageCode;
 
+  // Notifications (phase 3) : canaux, sons, langue des textes.
+  final notifications = TempopoNotifications.instance;
+  await notifications.init(languageCode: languageCode == 'fr' ? 'fr' : 'en');
+  final scheduler = NotificationAlarmScheduler(notifications);
+
   final repository = RecipeRepository();
   final settings = SettingsStore();
   final engine = TimerEngine(
     store: FileActiveTimerStore(),
-    scheduler: const NoopAlarmScheduler(),
+    scheduler: scheduler,
   );
 
   await repository.load(languageCode: languageCode);
   await settings.load();
   await engine.load();
+  // Remet les notifications à jour avec les minuteurs rechargés.
+  await scheduler.sync(engine.timers.toList());
   engine.startTicker();
 
   runApp(TempopoApp(

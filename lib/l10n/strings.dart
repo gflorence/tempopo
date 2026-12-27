@@ -10,6 +10,10 @@ class S {
   static S of(BuildContext context) =>
       S._(Localizations.localeOf(context).languageCode == 'fr');
 
+  /// Textes utilisés hors des écrans (notifications) :
+  /// 'fr' → français, sinon anglais.
+  factory S.forLanguage(String languageCode) => S._(languageCode == 'fr');
+
   String _t(String fr, String en) => _fr ? fr : en;
 
   // Général
@@ -217,6 +221,29 @@ class S {
   // Écran du minuteur actif
   String get upNext => _t('Ensuite', 'Up next');
   String get lastStep => _t('Dernière étape', 'Last step');
+
+  // Notifications et alarmes (phase 3)
+  String get channelRunningName => _t('Minuteurs en cours', 'Running timers');
+  String get channelRunningDescription => _t(
+        'Compte à rebours de chaque cuisson en cours (silencieux).',
+        'Countdown for each timer in progress (silent).',
+      );
+  String get channelStepName => _t('Alarme de fin d’étape', 'Step alarm');
+  String get channelStepDescription => _t(
+        'Sonne à la fin de chaque étape, même en mode silencieux.',
+        'Rings at the end of each step, even in silent mode.',
+      );
+  String get channelEndName =>
+      _t('Alarme de fin de recette', 'Recipe end alarm');
+  String get channelEndDescription => _t(
+        'Sonne quand la recette est terminée, même en mode silencieux.',
+        'Rings when the recipe is done, even in silent mode.',
+      );
+  String alertStepTitle(String name) =>
+      _t('C’est le moment ! · $name', 'Time’s up! · $name');
+  String alertEndTitle(String name) =>
+      _t('À table ! · $name', 'That’s a wrap! · $name');
+  String stepStarted(String step) => _t('$step lancée', '$step started');
 
   // Nombres et durées
   String stepCount(int n) => _fr

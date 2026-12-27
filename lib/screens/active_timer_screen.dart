@@ -4,6 +4,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../app_services.dart';
 import '../l10n/strings.dart';
 import '../models/active_timer.dart';
+import '../services/tempopo_notifications.dart';
 import '../theme/tempopo_colors.dart';
 import '../theme/tempopo_theme.dart';
 import '../theme/tempopo_typography.dart';
@@ -37,6 +38,8 @@ class _ActiveTimerScreenState extends State<ActiveTimerScreen> {
   void initState() {
     super.initState();
     WakelockPlus.enable().catchError((_) {});
+    // Phase 3 : autorisation des notifications (Android ne demande qu'une fois).
+    TempopoNotifications.instance.requestPermission();
   }
 
   @override
