@@ -24,8 +24,8 @@ class TempopoNotifications {
   // Android fige le son d'un canal à sa création : pour changer un son,
   // créer un nouveau canal (_v2) plutôt que modifier celui-ci.
   static const String runningChannelId = 'tempopo_running_v1';
-  static const String stepChannelId = 'tempopo_alarm_step_v1';
-  static const String endChannelId = 'tempopo_alarm_end_v1';
+  static const String stepChannelId = 'tempopo_alarm_step_v2';
+  static const String endChannelId = 'tempopo_alarm_end_v2';
 
   static const String _icon = 'ic_stat_tempopo';
   static const String _stepSound = 'tempopo_etape';
@@ -74,6 +74,13 @@ class TempopoNotifications {
   Future<void> _createChannels() async {
     final android = _android;
     if (android == null) return;
+
+    // Anciens canaux créés sans son (premier build 3a) : supprimés.
+    for (final old in const ['tempopo_alarm_step_v1', 'tempopo_alarm_end_v1']) {
+      try {
+        await android.deleteNotificationChannel(old);
+      } catch (_) {}
+    }
 
     await android.createNotificationChannel(
       AndroidNotificationChannel(
